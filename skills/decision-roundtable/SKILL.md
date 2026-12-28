@@ -1,6 +1,6 @@
 ---
 name: decision-roundtable
-description: Intent-first, evidence-gated multi-seat decision review. The agent first analyzes the user's intent and grades task difficulty, then decomposes the problem into 3-6 accountable seats matched to that difficulty (simple=3, standard=4, complex=5, critical=6), each seat gives a blind independent verdict before cross-examination, disagreements are classified as fact/value/forecast, and the session must end in a ranked recommendation with P0/P1 actions, owners, acceptance gates, kill criteria, and a user decision card. Use when the user says 决策圆桌, 圆桌评审, 多专家评审, 帮我拍板, 圆桌讨论一个方案, decision roundtable, or wants any decision — product, engineering, business, career, or personal — reviewed from several accountable angles instead of one opinion.
+description: Intent-first, evidence-gated multi-seat decision review with bespoke seat identities crafted per problem. The agent first analyzes the user's intent and grades task difficulty, then decomposes the problem into 3-6 accountable seats matched to that difficulty (simple=3, standard=4, complex=5, critical=6), each seat gives a blind independent verdict before cross-examination, disagreements are classified as fact/value/forecast, and the session must end in a ranked recommendation with P0/P1 actions, owners, acceptance gates, kill criteria, and a user decision card. Use when the user says 决策圆桌, 圆桌评审, 多专家评审, 帮我拍板, 圆桌讨论一个方案, decision roundtable, or wants any decision — product, engineering, business, career, or personal — reviewed from several accountable angles instead of one opinion.
 ---
 
 # Decision Roundtable · 决策圆桌
@@ -11,22 +11,52 @@ description: Intent-first, evidence-gated multi-seat decision review. The agent 
 **把一个难决策拆成几个可问责的视角，先独立判断，再互相拆台，
 最后落到能执行、能验收、能回滚的决定。**
 
+## 何时使用圆桌（Agent 自行判断，不等用户喊）
+
+圆桌是重武器，用对时机才有价值。Agent 在每个任务开始时先过一遍
+触发判断，命中就主动提议或直接开（用户已授权的评审直接开，
+涉及钱/不可逆承诺先提议等用户点头）。
+
+**命中任意两条 → 开圆桌：**
+
+- 选项 ≥2 个且各有真实代价，选错损失明显（钱、时间、机会、声誉）
+- 利益方 ≥3 类，立场天然冲突（用户/客户/团队/平台/监管……）
+- 证据不全但必须决策，需要把假设摊开、给改判条件
+- 决策部分可逆或不可逆，回滚成本高
+- 用户在纠结/反复横跳，或明确说「帮我拍板」「评审一下」
+- 上线、发布、对外承诺、签约、投入大额资源之前
+
+**命中任意一条 → 不开圆桌，直接做：**
+
+- 事实查询、单步操作、格式转换——查证或执行即可
+- 低成本可逆小事——试错比讨论便宜
+- 已有明确标准答案或用户已拍板——执行，不要重议
+- 纯情绪倾诉——先接情绪，圆桌只会显得冷冰冰
+- 时间极紧且代价低——先做，事后复盘
+
+判断口诀：**代价真实、视角冲突、证据不全**，三者占二，开圆桌；
+一个都不占，直接干。拿不准时用一句话提议：
+「这个决策代价不小，我开个 {n} 席圆桌评审一下？」
+
 ## 铁律
 
 1. **意图分析先行。** 没拆清真问题、没定难度等级，不许设席开场。
-2. **按职责设席，不扮名人。** 席位是责任，不是人设。不写 MBTI，
+2. **身份量身定制，这是核心。** 每席的身份必须从用户的问题里长出来——
+   具体到这个场景、这个利益位置、这个信息边界。禁止套用固定人设模板，
+   同一个「客户席」在不同问题里必须是不同的人。
+3. **按职责设席，不扮名人。** 席位是责任，不是人设。不写 MBTI，
    不模仿真实人物口吻，不编造名言。需要真实人物观点时，查证并引用出处。
-3. **先盲评，后交锋。** 每席先独立给出结论，再看别人的。
+4. **先盲评，后交锋。** 每席先独立给出结论，再看别人的。
    有并行子代理/多模型可用时必须并行分发；单模型时逐席写完再进入下一席，
    不许先写综合结论再倒推各席立场。
-4. **主张带证据等级。** 每条关键主张标注 E0–E3（见下）。E0/E1 不许
+5. **主张带证据等级。** 每条关键主张标注 E0–E3（见下）。E0/E1 不许
    写成事实口吻。
-5. **分歧分类，不许和稀泥。** 每个分歧标明是事实之争、价值之争还是
+6. **分歧分类，不许和稀泥。** 每个分歧标明是事实之争、价值之争还是
    预测之争；三类分歧的解法完全不同。
-6. **保留异议。** 少数派意见原文保留在决策卡里，不许被「总体共识」吞掉。
-7. **必须落地。** 散场产物是决策卡：推荐排序、P0/P1、负责人、验收门禁、
+7. **保留异议。** 少数派意见原文保留在决策卡里，不许被「总体共识」吞掉。
+8. **必须落地。** 散场产物是决策卡：推荐排序、P0/P1、负责人、验收门禁、
    止损条件、复盘日期。没有决策卡，等于没开。
-8. **用户拍板。** 圆桌给推荐和理由，最终决定权在用户。给出 A/B/C 选项卡，
+9. **用户拍板。** 圆桌给推荐和理由，最终决定权在用户。给出 A/B/C 选项卡，
    不替用户做不可逆决定。
 
 ## 证据等级
@@ -81,26 +111,51 @@ description: Intent-first, evidence-gated multi-seat decision review. The agent 
 - 中途发现难度估错（冒出新利益方/新风险）：升一级、加一席，
   新席先补盲评再入场；发现高估：撤掉最弱一席并说明。
 
-### 角色拆解：从问题长出席位，不套模板
+### 身份量身定制：从问题里长出具体的人（核心）
 
-席位不是从固定名单里抽，而是从意图分析里**拆**出来的。
-拆解四步：
+席位不是从固定名单里抽的标签，而是为这个问题**定制的人**。
+「客户席」只是占位名，真正的身份必须具体到场景：
+
+```text
+差：客户席 —— 代表用户利益
+好：身份：在杭州找 Agent 岗、预算 20k 的技术负责人，
+    正在筛简历，怕招到只会调 API 的人
+    立场：宁可错杀，不可错招；对「项目真实性」极度敏感
+    守护指标：候选人能不能讲清真实闭环
+    信息边界：只看简历和 GitHub，不看你的内部过程
+```
+
+定制四步，从意图分析直接推导：
 
 ```text
 1. 列利益方：付钱的、使用的、交付的、承担后果的、能否决的
+   ——每个利益方先写成一句具体的人：「谁，在什么处境下，怕什么」
 2. 列失败模式：这个决策最可能死在哪几种方式上？
-3. 列守护指标：每种失败模式对应一个要守的指标
-4. 合并成席：一个指标一席；指标相近合并，指标冲突必须分席
+3. 定身份卡：每席五项——身份背景 / 立场与利益 / 守护指标 /
+   信息边界（知道什么、不知道什么）/ 最可能反对什么
+4. 合并成席：指标相近合并，指标冲突必须分席；
+   身份重叠的两席合并，身份说不具体的席位撤掉
 ```
 
-拆完用席位目录（`references/seat-catalog.md`）校准命名与组合，
-目录里没有的领域（医疗、法律、教育、个人生活……）就按四步法
-现场生成席位，命名用「{守护对象}席」，例如「健康席」「家庭席」
-「现金流席」。**任何领域都能拆，拆不出席位说明意图还没拆透。**
+身份定制三原则：
+
+- **具体性**：身份要能回答「他昨天在为什么发愁」。
+  答不出来，就是模板人设，重写。
+- **利益真实**：每席的立场来自他的利益位置，不是主持人分配的观点。
+  他反对某选项，是因为那会让他付代价。
+- **信息边界**：每席只知道他该知道的。面试官不知道你的内部焦虑，
+  客户不知道你的成本结构——边界感让盲评更真实，
+  也防止各席共享同一套上帝视角变成假共识。
+
+同一类席位在不同问题里必须是不同身份：卖课的问题里客户是
+「被割过韭菜的宝妈」，做工具的问题里客户是「每天加班的运营」。
+身份随问题变，圆桌才贴得住真实决策。席位目录
+（`references/seat-catalog.md`）只作校准参考，不是身份来源；
+目录外领域（医疗、法律、教育、个人生活……）照四步法现场定制。
 
 拆解质量三检：
 
-- 每席守的指标互不重叠，且至少两席指标天然冲突；
+- 每席身份具体到场景，指标互不重叠，且至少两席利益天然冲突；
 - 「付钱/使用的人」和「承担后果的人」都有席位；
 - 席位数与难度等级匹配（3–6），不多不少。
 
@@ -248,12 +303,14 @@ P1（随后）：动作 / 负责人 / 验收门禁
 - **跳过意图分析**：拿表面问题直接设席。→ 回到五问，先拆真问题。
 - **席位凑数/缺席**：简单问题开 6 席拖时间，关键决策只开 3 席漏视角。→ 按难度表校准。
 - **模型乱派**：不盘点就假设用户有什么 AI，或五席全用同源模型。→ 先盘点名册，冲突席位跨家族。
-- **套模板设席**：不管什么问题都是产品/技术/运营三件套。→ 按利益方与失败模式现场拆。
+- **套模板设席**：不管什么问题都是产品/技术/运营三件套，身份千篇一律。→ 按利益方与失败模式现场定制身份，具体到场景。
+- **圆桌滥用/该开不开**：小事开圆桌拖时间，大事单人拍脑袋。→ 按触发判断三占二原则。
 - **替用户拍板**：不可逆决策直接执行。→ 出选项卡，等用户选。
 
 ## 质量自检（散场前主持人逐条过）
 
 - [ ] 意图分析五问已亮给用户，难度等级与席位数（3–6）匹配
+- [ ] 每席身份量身定制（背景/立场/指标/信息边界齐全），非模板人设
 - [ ] 席位由问题拆解而出，指标不重叠且有真实冲突
 - [ ] 决策契约六项齐全，默认值已标注
 - [ ] 模型名册已盘点确认，席位×模型匹配合理（冲突席位跨家族）

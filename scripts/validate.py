@@ -34,9 +34,12 @@ REQUIRED_PHRASES = [
     "意图分析",
     "难度",
     "3–6",
-    "角色拆解",
+    "定制四步",
     "多模型路由",
     "模型名册",
+    "何时使用圆桌",
+    "身份量身定制",
+    "信息边界",
 ]
 FORBIDDEN_PHRASES = [
     # The skill must not drift into celebrity cosplay.
