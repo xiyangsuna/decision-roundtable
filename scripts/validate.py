@@ -16,6 +16,7 @@ REFERENCES = [
     "seat-catalog.md",
     "evidence-and-gates.md",
     "templates.md",
+    "model-routing.md",
 ]
 REQUIRED_PHRASES = [
     "盲评",
@@ -34,6 +35,8 @@ REQUIRED_PHRASES = [
     "难度",
     "3–6",
     "角色拆解",
+    "多模型路由",
+    "模型名册",
 ]
 FORBIDDEN_PHRASES = [
     # The skill must not drift into celebrity cosplay.

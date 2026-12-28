@@ -44,6 +44,9 @@ flowchart LR
 - **分歧三分类**：事实之争查证，价值之争用户拍板，预测之争小实验验证。
 - **异议保留**：少数派最强反对意见原文进决策卡，不被共识吞掉。
 - **决策卡落地**：推荐排序、P0/P1、负责人、可判定门禁、止损线、复盘日期。
+- **多模型路由**：盘点用户实际可用的 AI（Qoder CLI / 千问办公 / 豆包工作 /
+  API 网关 / 点名的五个 AI），按能力画像把席位派给最相近的模型；
+  冲突席位跨模型家族，盲评真并行，单模型有降级规则。
 
 ## 难度分级 → 席位数量
 
@@ -90,6 +93,7 @@ skills/decision-roundtable/
 ├── SKILL.md                        # 主技能：铁律、模式、六步流程
 └── references/
     ├── seat-catalog.md             # 席位目录与选席组合
+    ├── model-routing.md            # 多模型盘点、画像与席位匹配
     ├── evidence-and-gates.md       # 证据等级、门禁与止损写法
     └── templates.md                # 开场/盲评/质询/决策卡/存档模板
 examples/product-decision.md        # 完整示例跑通
