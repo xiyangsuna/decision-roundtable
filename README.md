@@ -70,13 +70,29 @@ flowchart LR
 
 ## 安装
 
-把 `skills/decision-roundtable/` 复制到你的 Agent 技能目录：
+一行命令（需要 Node.js 22.20+）：
 
 ```bash
-git clone https://github.com/xiyangsuna/decision-roundtable.git
-cp -r decision-roundtable/skills/decision-roundtable ~/.claude/skills/
-# 或 Codex / 其他支持 SKILL.md 的 Agent 对应目录
+npx skills add xiyangsuna/decision-roundtable
 ```
+
+按提示选择要装到的 Agent（Claude Code / Codex / Cursor 等 75+）。
+常用变体：
+
+```bash
+# 全局安装，所有项目可用
+npx skills add xiyangsuna/decision-roundtable -g
+
+# 指定 Agent，免交互
+npx skills add xiyangsuna/decision-roundtable -g -a claude-code -y
+npx skills add xiyangsuna/decision-roundtable -g -a codex -y
+
+# 只看仓库里有哪些 skill
+npx skills add xiyangsuna/decision-roundtable --list
+```
+
+手动安装也可以：把 `skills/decision-roundtable/` 复制到你的
+Agent 技能目录（如 `~/.claude/skills/`）。
 
 ## 使用
 

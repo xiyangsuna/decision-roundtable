@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.4.1 — 2026-12-28
+
+- README 安装章节改为 npx 一行安装（`npx skills add xiyangsuna/decision-roundtable`），
+  已实测可发现本 skill；附全局/指定 Agent/免交互变体。
+
 ## v0.4.0 — 2026-12-28
 
 - 何时使用圆桌：触发判断（代价真实/视角冲突/证据不全，三占二开），
