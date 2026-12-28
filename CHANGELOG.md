@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.0 — 2026-12-28
+
+- 报告文档强制交付（第 7 步）：每席所用模型、每席意见、
+  推荐方案、行动清单，固定八节结构，落盘并交付链接。
+
 ## v0.4.1 — 2026-12-28
 
 - README 安装章节改为 npx 一行安装（`npx skills add xiyangsuna/decision-roundtable`），

@@ -40,6 +40,8 @@ REQUIRED_PHRASES = [
     "何时使用圆桌",
     "身份量身定制",
     "信息边界",
+    "报告文档",
+    "每席意见",
 ]
 FORBIDDEN_PHRASES = [
     # The skill must not drift into celebrity cosplay.
