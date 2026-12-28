@@ -85,19 +85,10 @@ skills/decision-roundtable/
     ├── evidence-and-gates.md       # 证据等级、门禁与止损写法
     └── templates.md                # 开场/盲评/质询/决策卡/存档模板
 examples/product-decision.md        # 完整示例跑通
-docs/design-notes.md                # 设计说明与原创性对照
+docs/design-notes.md                # 设计说明
 scripts/validate.py                 # 结构校验（frontmatter/必需章节）
 tests/test_validate.py              # 校验器测试
 ```
-
-## 设计来源与致谢
-
-结构方法论受 [lijigang/ljg-roundtable](https://github.com/lijigang/ljg-skills/tree/master/skills/ljg-roundtable)
-（MIT）启发：主持人元认知角色、定义先行、发言回应前文、结构图收束、
-用户指令控节奏。本项目将其从「思想探索型圆桌」原创改造为
-「决策执行型圆桌」——职责席位替代真实人物，盲评与证据门禁替代
-人物思想体系，决策卡替代全文存档。对照表见
-[docs/design-notes.md](docs/design-notes.md)。
 
 ## 校验
 
