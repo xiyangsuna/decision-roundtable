@@ -30,6 +30,10 @@ REQUIRED_PHRASES = [
     "止损",
     "验收门禁",
     "拍板",
+    "意图分析",
+    "难度",
+    "3–6",
+    "角色拆解",
 ]
 FORBIDDEN_PHRASES = [
     # The skill must not drift into celebrity cosplay.

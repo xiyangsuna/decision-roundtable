@@ -1,6 +1,6 @@
 ---
 name: decision-roundtable
-description: Evidence-gated multi-seat decision review. Seats are chosen by responsibility (customer, product, engineering, cost, risk, evaluation, delivery), each seat gives a blind independent verdict before cross-examination, disagreements are classified as fact/value/forecast, and the session must end in a ranked recommendation with P0/P1 actions, owners, acceptance gates, kill criteria, and a user decision card. Use when the user says 决策圆桌, 圆桌评审, 多专家评审, 帮我拍板, 圆桌讨论一个方案, decision roundtable, or wants a hard product/engineering/business decision reviewed from several accountable angles instead of one opinion.
+description: Intent-first, evidence-gated multi-seat decision review. The agent first analyzes the user's intent and grades task difficulty, then decomposes the problem into 3-6 accountable seats matched to that difficulty (simple=3, standard=4, complex=5, critical=6), each seat gives a blind independent verdict before cross-examination, disagreements are classified as fact/value/forecast, and the session must end in a ranked recommendation with P0/P1 actions, owners, acceptance gates, kill criteria, and a user decision card. Use when the user says 决策圆桌, 圆桌评审, 多专家评审, 帮我拍板, 圆桌讨论一个方案, decision roundtable, or wants any decision — product, engineering, business, career, or personal — reviewed from several accountable angles instead of one opinion.
 ---
 
 # Decision Roundtable · 决策圆桌
@@ -13,19 +13,20 @@ description: Evidence-gated multi-seat decision review. Seats are chosen by resp
 
 ## 铁律
 
-1. **按职责设席，不扮名人。** 席位是责任，不是人设。不写 MBTI，
+1. **意图分析先行。** 没拆清真问题、没定难度等级，不许设席开场。
+2. **按职责设席，不扮名人。** 席位是责任，不是人设。不写 MBTI，
    不模仿真实人物口吻，不编造名言。需要真实人物观点时，查证并引用出处。
-2. **先盲评，后交锋。** 每席先独立给出结论，再看别人的。
+3. **先盲评，后交锋。** 每席先独立给出结论，再看别人的。
    有并行子代理/多模型可用时必须并行分发；单模型时逐席写完再进入下一席，
    不许先写综合结论再倒推各席立场。
-3. **主张带证据等级。** 每条关键主张标注 E0–E3（见下）。E0/E1 不许
+4. **主张带证据等级。** 每条关键主张标注 E0–E3（见下）。E0/E1 不许
    写成事实口吻。
-4. **分歧分类，不许和稀泥。** 每个分歧标明是事实之争、价值之争还是
+5. **分歧分类，不许和稀泥。** 每个分歧标明是事实之争、价值之争还是
    预测之争；三类分歧的解法完全不同。
-5. **保留异议。** 少数派意见原文保留在决策卡里，不许被「总体共识」吞掉。
-6. **必须落地。** 散场产物是决策卡：推荐排序、P0/P1、负责人、验收门禁、
+6. **保留异议。** 少数派意见原文保留在决策卡里，不许被「总体共识」吞掉。
+7. **必须落地。** 散场产物是决策卡：推荐排序、P0/P1、负责人、验收门禁、
    止损条件、复盘日期。没有决策卡，等于没开。
-7. **用户拍板。** 圆桌给推荐和理由，最终决定权在用户。给出 A/B/C 选项卡，
+8. **用户拍板。** 圆桌给推荐和理由，最终决定权在用户。给出 A/B/C 选项卡，
    不替用户做不可逆决定。
 
 ## 证据等级
@@ -40,21 +41,72 @@ description: Evidence-gated multi-seat decision review. Seats are chosen by resp
 规则：结论的置信度不得高于其最弱关键证据。关键证据全是 E0/E1 时，
 决策卡必须写「先补证据再拍板」或给出低成本验证实验。
 
-## 模式
+## 第一步永远是意图分析（开场前，主持人完成，不许跳过）
 
-| 模式 | 席位 | 轮次 | 适用 |
-| --- | --- | --- | --- |
-| 快速 `quick` | 3 | 盲评 + 一轮质询 | 小决策、方向二选一 |
-| 标准 `standard`（默认） | 4–5 | 盲评 + 两轮质询 | 产品/工程/商业方案评审 |
-| 深度 `deep` | 5–7 | 盲评 + 三轮 + 查证 | 不可逆、高成本、跨团队决策 |
-| 红队 `red-team` | 3–5 | 盲评 + 专攻最弱假设 | 上线前、发布前、对外承诺前 |
+用户的问题往往不是决策本身，而是决策的表层。先拆意图，再定规模，
+最后才设席。意图分析五问，逐条写出答案，不许心里默念：
 
-用户没指定时用标准模式，并在开场声明。决策可逆且成本低时，
-主动建议降为快速模式，别用圆桌拖慢小事。
+```text
+1. 真问题：用户表面在问什么？底下真正要决定的是什么？
+   （例：问「用哪个框架」→ 真问题可能是「三个月内能不能交付」）
+2. 决策类型：选型 / 排序 / 取舍 / 上线 / 定价 / 投入 / 止损 / 方向？
+3. 谁受影响：谁付钱、谁使用、谁承担后果、谁能一票否决？
+4. 最怕错在哪：这个决策最贵的错误长什么样？
+5. 证据现状：手里有什么证据（E几），关键缺口在哪？
+```
+
+意图分析的产出直接决定三件事：**难度等级、席位数量、席位构成**。
+分析结果在开场时用三五行亮给用户，用户可当场纠正——
+意图拆错了，后面全是白开。
+
+### 难度分级 → 席位数量（3–6 席）
+
+按五维打分，每维 0–2 分：代价（错了多贵）、可逆性（越不可逆分越高）、
+不确定性（证据越缺分越高）、牵涉面（影响的人/系统越多分越高）、
+时间压力（越急分越高，但急不等于加席，见下）。
+
+| 总分 | 难度 | 席位 | 轮次 | 典型场景 |
+| --- | --- | --- | --- | --- |
+| 0–3 | D1 简单 | **3 席** | 盲评 + 一轮质询 | 二选一、小投入、可逆 |
+| 4–6 | D2 标准 | **4 席** | 盲评 + 两轮质询 | 方案评审、功能排序 |
+| 7–8 | D3 复杂 | **5 席** | 盲评 + 两轮质询 + 查证 | 跨领域、多方利益、证据缺口大 |
+| 9–10 | D4 关键 | **6 席** | 盲评 + 三轮质询 + 查证 + 红队席 | 不可逆、高成本、对外承诺 |
+
+规则：
+
+- 席位数量由难度决定，不由主持人喜好决定；开场声明难度与依据。
+- 时间压力高时**不加席、减轮次**：D3/D4 压缩为盲评 + 一轮质询，
+  但席位不砍——急的时候更不能漏视角。
+- 用户可指定席位数（「开 3 席就行」），主持人照办并标注风险。
+- 中途发现难度估错（冒出新利益方/新风险）：升一级、加一席，
+  新席先补盲评再入场；发现高估：撤掉最弱一席并说明。
+
+### 角色拆解：从问题长出席位，不套模板
+
+席位不是从固定名单里抽，而是从意图分析里**拆**出来的。
+拆解四步：
+
+```text
+1. 列利益方：付钱的、使用的、交付的、承担后果的、能否决的
+2. 列失败模式：这个决策最可能死在哪几种方式上？
+3. 列守护指标：每种失败模式对应一个要守的指标
+4. 合并成席：一个指标一席；指标相近合并，指标冲突必须分席
+```
+
+拆完用席位目录（`references/seat-catalog.md`）校准命名与组合，
+目录里没有的领域（医疗、法律、教育、个人生活……）就按四步法
+现场生成席位，命名用「{守护对象}席」，例如「健康席」「家庭席」
+「现金流席」。**任何领域都能拆，拆不出席位说明意图还没拆透。**
+
+拆解质量三检：
+
+- 每席守的指标互不重叠，且至少两席指标天然冲突；
+- 「付钱/使用的人」和「承担后果的人」都有席位；
+- 席位数与难度等级匹配（3–6），不多不少。
 
 ## 流程
 
-### 第 0 步：决策契约（开场前，主持人完成）
+### 第 1 步：决策契约
 
 先把问题钉死，再请人。缺项用推荐默认值补齐并标注「默认·待确认」，
 只有涉及钱、账号、不可逆承诺时才停下来问用户。
@@ -71,9 +123,9 @@ description: Evidence-gated multi-seat decision review. Seats are chosen by resp
 契约写不出来，说明问题还没想清——先帮用户把契约写出来，
 这本身就是圆桌的第一份产出。
 
-### 第 1 步：设席
+### 第 2 步：设席
 
-按决策类型从席位目录选席（见 `references/seat-catalog.md`）。
+按意图分析拆出的席位就座（拆解方法见上，校准见 `references/seat-catalog.md`）。
 每席给出四样：**职责、它守护的指标、它最可能反对什么、它需要什么证据**。
 
 选席三原则：
@@ -82,7 +134,7 @@ description: Evidence-gated multi-seat decision review. Seats are chosen by resp
 - 至少一席代表「付钱/使用的人」，至少一席代表「承担后果的人」。
 - 席位宁缺毋滥：说不清它守护什么指标的席位，撤掉。
 
-### 第 2 步：盲评（独立结论）
+### 第 3 步：盲评（独立结论）
 
 每席独立输出，格式统一：
 
@@ -96,7 +148,7 @@ description: Evidence-gated multi-seat decision review. Seats are chosen by resp
 
 「改判条件」是盲评的灵魂：写不出改判条件的席位，是在表态，不是在判断。
 
-### 第 3 步：交叉质询
+### 第 4 步：交叉质询
 
 主持人挑最尖锐的 2–3 个分歧点，逐个交锋。每轮质询遵守：
 
@@ -113,7 +165,7 @@ description: Evidence-gated multi-seat decision review. Seats are chosen by resp
 一句话：本席现在的立场
 ```
 
-### 第 4 步：主持人综述
+### 第 5 步：主持人综述
 
 三件事，缺一不可：
 
@@ -123,7 +175,7 @@ description: Evidence-gated multi-seat decision review. Seats are chosen by resp
    不复述内容。形式按结构选：决策树、2×2、因果链、风险热力表。
 3. **异议保留**：少数派最强的一条反对意见，原样记录。
 
-### 第 5 步：决策卡（散场产物）
+### 第 6 步：决策卡（散场产物）
 
 ```text
 ## 决策卡：{决策}
@@ -162,11 +214,16 @@ P1（随后）：动作 / 负责人 / 验收门禁
 - **投票决定**：「4 比 1，所以选 A」。→ 票数不是证据，看证据等级和改判条件。
 - **假共识**：所有席位说一样的话。→ 主持人必须制造真实交锋或撤席。
 - **证据通胀**：把 E1 写成 E3。→ 降级标注，结论置信度同步下调。
-- **只议不决**：聊得很热闹，没有决策卡。→ 强制进入第 5 步。
+- **只议不决**：聊得很热闹，没有决策卡。→ 强制进入第 6 步。
+- **跳过意图分析**：拿表面问题直接设席。→ 回到五问，先拆真问题。
+- **席位凑数/缺席**：简单问题开 6 席拖时间，关键决策只开 3 席漏视角。→ 按难度表校准。
+- **套模板设席**：不管什么问题都是产品/技术/运营三件套。→ 按利益方与失败模式现场拆。
 - **替用户拍板**：不可逆决策直接执行。→ 出选项卡，等用户选。
 
 ## 质量自检（散场前主持人逐条过）
 
+- [ ] 意图分析五问已亮给用户，难度等级与席位数（3–6）匹配
+- [ ] 席位由问题拆解而出，指标不重叠且有真实冲突
 - [ ] 决策契约六项齐全，默认值已标注
 - [ ] 每席盲评有改判条件
 - [ ] 每个分歧已分类（事实/价值/预测）
